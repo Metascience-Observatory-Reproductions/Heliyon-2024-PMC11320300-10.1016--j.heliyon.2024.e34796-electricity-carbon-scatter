@@ -1,0 +1,17 @@
+rngdetect screen of screen/fig3_columns.csv (CPU, matchers ordered, sorted, trend; main index: 26,489 streams, 1,104 seeds)
+sequences tested: 88 (the 8 columns and the sub-sequences the screen derives from them; the 80 values per column are in drawing order)
+hits (column, kind, generator, seed, stream offset, n, observation range, excess bits):
+  x_pt         ordered  numpy_legacy:uniform seed 5489 offset 2127 n=8 obs[9:17] excess 35.5 bits
+  x_pt         ordered  numpy_legacy:uniform seed 5489 offset 2160 n=8 obs[34:42] excess 35.9 bits
+  x_pt         ordered  numpy_legacy:uniform seed 5489 offset 2205 n=8 obs[70:78] excess 36.5 bits
+  x_MWh        ordered  numpy_legacy:uniform seed 5489 offset 2127 n=8 obs[9:17] excess 35.5 bits
+  x_MWh        ordered  numpy_legacy:uniform seed 5489 offset 2160 n=8 obs[34:42] excess 35.9 bits
+  x_MWh        ordered  numpy_legacy:uniform seed 5489 offset 2205 n=8 obs[70:78] excess 36.5 bits
+  x_pt         ordered  numpy_legacy:uniform seed 5489 offset 2176 n=7 obs[48:55] excess 23.5 bits
+  x_pt         ordered  numpy_legacy:uniform seed 5489 offset 2184 n=7 obs[55:62] excess 22.9 bits
+  x_MWh        ordered  numpy_legacy:uniform seed 5489 offset 2176 n=7 obs[48:55] excess 23.5 bits
+  x_MWh        ordered  numpy_legacy:uniform seed 5489 offset 2184 n=7 obs[55:62] excess 22.9 bits
+  x_pt         ordered  numpy_legacy:uniform seed 5489 offset 2137 n=6 obs[17:23] excess 12.2 bits
+  x_MWh        ordered  numpy_legacy:uniform seed 5489 offset 2137 n=6 obs[17:23] excess 12.2 bits
+columns with a hit: x_MWh, x_pt
+columns with no hit: ratio_sim, ratio_true, y_sim_pt, y_sim_tCO2, y_true_pt, y_true_tCO2
