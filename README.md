@@ -64,6 +64,18 @@ First and last markers (all 80 in `compare.csv`; "published" is the marker posit
 <tr><td>80</td><td></td><td>3056.4</td><td>not identified</td><td></td></tr>
 </table>
 
+## Figure overlays
+
+Red ring: a published marker whose x position the generator reproduces (each marker has a red star and a blue circle at the same x, both are ringed). Black `+`: the generated value, at the marker's own y position. Grey ring: a marker that is not reproduced (marker 80). Run `python make_overlays.py` to redraw them.
+
+![Figure 3: 79 of 80 points reproduced](overlays/figure_3_overlay.png)
+
+Figure 3 of Zhou et al. 2024 (CC BY-NC 4.0), with markers added.
+
+![Figure 3, close-up of the 22 markers with the smallest x](overlays/figure_3_zoom_low_x.png)
+
+Figure 3 of Zhou et al. 2024 (CC BY-NC 4.0), with markers added.
+
 ## Supporting observations (`python checks.py`)
 
 1. **Both series use the same x.** Each blue circle is within 0.0013 pt of its red star in x (`extract_markers.py` prints this). The 80 x values lie between 3,056 and 85,634 MWh.
@@ -153,6 +165,7 @@ cover the rest of the reproduction.
 | `extract_markers.py` | reads the markers from the article PDF in `sources/` (needs PyMuPDF) |
 | `replay.py` | regenerates the x values with NumPy and compares every marker; exits non-zero on any mismatch |
 | `replay.m`, `mt19937_seed5489_state.txt` | the same recipe in MATLAB/Octave, and the state file Octave loads |
+| `make_overlays.py`, `overlays/` | draws the reproduced markers and generated values on Fig. 3 (needs PyMuPDF and matplotlib, and the PDF in `sources/`) |
 | `checks.py` | consistency checks that need no random-number generator beyond NumPy's stream |
 | `compare.csv` | published value, generated value (the generator's exact output) and difference, written by `replay.py` |
 | `screen/` | the columns screened with `rngdetect` and the screen's summary |
@@ -164,6 +177,7 @@ cover the rest of the reproduction.
     pip install -r requirements.txt
     python replay.py
     python checks.py
+    python make_overlays.py
     octave --no-gui --quiet replay.m
     cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 
